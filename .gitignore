@@ -1,0 +1,39 @@
+# 环境
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# 密钥
+config/secrets.yaml
+
+# 数据（太大不入库）
+data/raw/
+data/processed/
+data/cache/
+*.db
+
+# 日志
+logs/
+
+# 报告
+reports/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

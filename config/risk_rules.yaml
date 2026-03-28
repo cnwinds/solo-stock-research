@@ -1,0 +1,44 @@
+# 风控规则配置
+
+risk_rules:
+  # === 个股层面 ===
+  single_stock:
+    max_weight: 0.20              # 单股最大仓位 20%
+    max_daily_buy_ratio: 0.10     # 单日单股最大买入 10%
+    exclude_st: true              # 排除 ST 股票
+    exclude_limit_up_buy: true    # 涨停不追买
+    new_stock_wait_days: 5        # 新股上市等待天数
+
+  # === 组合层面 ===
+  portfolio:
+    max_industry_weight: 0.30     # 行业最大仓位 30%
+    max_total_position: 0.80      # 总仓位上限 80%
+    min_total_position: 0.00      # 总仓位下限 0%（可满仓现金）
+    max_daily_trading_ratio: 0.30 # 单日最大交易额占比
+
+  # === 回撤控制 ===
+  drawdown:
+    warning_level: -0.10          # 回撤 -10% 触发预警
+    reduce_level: -0.12           # 回撤 -12% 开始减仓
+    stoploss_level: -0.15         # 回撤 -15% 强制清仓
+    recovery_threshold: -0.05     # 回撤收窄至 -5% 后恢复正常
+
+  # === 止损止盈 ===
+  stop_loss:
+    method: "trailing"            # fixed / trailing / atr
+    fixed_pct: -0.05              # 固定止损 -5%
+    trailing_pct: -0.08           # 跟踪止损 -8%
+    atr_multiplier: 2.0           # ATR止损倍数
+
+  take_profit:
+    enabled: true
+    target_pct: 0.20              # 止盈目标 +20%
+    partial_pct: 0.50             # 达到目标时卖出50%
+
+  # === 市场层面 ===
+  market:
+    crash_lookback_days: 3        # 暴跌观察窗口
+    crash_threshold: -0.05        # 3日跌幅超过5%视为暴跌
+    crash_max_position: 0.30      # 暴跌时最大仓位
+    high_vol_percentile: 0.90     # 高波动率分位数
+    high_vol_max_position: 0.50   # 高波动时最大仓位

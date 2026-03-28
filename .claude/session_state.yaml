@@ -1,0 +1,90 @@
+# ============================================================
+# 会话状态文件 - 用于中断恢复
+# 每次关键节点由 team-lead 更新此文件
+# 下次启动时读取此文件恢复工作状态
+# ============================================================
+
+# 当前所处阶段
+current_phase: "phase_1"
+phase_status: "in_progress"
+
+# 各阶段完成状态
+phases:
+  phase_1_infrastructure:
+    status: "in_progress"
+    started_at: "2026-03-28"
+    completed_at: null
+    quality_gate_passed: false
+    notes: "接口契约已定义完成，项目骨架已创建，等待 system-engineer 和 data-engineer 实现具体代码"
+  phase_2_strategy:
+    status: "not_started"
+    started_at: null
+    completed_at: null
+    quality_gate_passed: false
+  phase_3_backtest:
+    status: "not_started"
+    started_at: null
+    completed_at: null
+    quality_gate_passed: false
+  phase_4_validation:
+    status: "not_started"
+    started_at: null
+    completed_at: null
+    quality_gate_passed: false
+  phase_5_risk_integration:
+    status: "not_started"
+    started_at: null
+    completed_at: null
+    quality_gate_passed: false
+  phase_6_review:
+    status: "not_started"
+    iteration: 0
+    started_at: null
+    completed_at: null
+
+# 已完成的里程碑
+completed_milestones:
+  - "接口契约定义 (interfaces/)"
+  - "项目骨架创建 (目录结构、pyproject.toml、Makefile)"
+  - "配置文件模板 (config/*.yaml)"
+  - "Agent提示词模板 (.claude/agent_prompts/)"
+  - "恢复机制文件 (.claude/commands/)"
+
+# 关键决策记录
+decisions:
+  - date: "2026-03-28"
+    topic: "数据存储方案"
+    decision: "日线数据用 Parquet 按年分区，股票信息用 SQLite"
+    made_by: "team-lead"
+  - date: "2026-03-28"
+    topic: "回测引擎架构"
+    decision: "事件驱动架构 (MarketEvent → SignalEvent → OrderEvent → FillEvent)"
+    made_by: "team-lead"
+  - date: "2026-03-28"
+    topic: "配置格式"
+    decision: "YAML配置 + 环境变量覆盖"
+    made_by: "team-lead"
+  - date: "2026-03-28"
+    topic: "风控默认参数"
+    decision: "单股≤20%，行业≤30%，总仓位≤80%，回撤-15%清仓"
+    made_by: "team-lead"
+
+# 当前迭代轮次
+iteration: 1
+
+# 上次会话信息
+last_session:
+  ended_at: "2026-03-28"
+  reason: "初始化完成，等待用户启动 Agent 团队"
+  in_progress_tasks:
+    - "T1.1: 搭建项目骨架（部分完成-目录和pyproject.toml已创建，需system-engineer完善）"
+    - "T1.3: Tushare Pro API封装（未开始，等待data-engineer）"
+  notes: |
+    项目初始化阶段已完成:
+    - 完整目录结构已创建
+    - 4个接口契约文件已定义 (interfaces/)
+    - 5个Agent提示词模板已创建 (.claude/agent_prompts/)
+    - 3个自定义命令已创建 (/resume, /save-and-stop, /status)
+    - 配置文件模板已创建 (config/)
+    - pyproject.toml, Makefile, .gitignore 已创建
+    下一步: 使用 /resume 启动 system-engineer 和 data-engineer 并行工作

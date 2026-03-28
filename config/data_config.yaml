@@ -1,0 +1,37 @@
+# Tushare Pro 数据源配置
+
+tushare:
+  # Token 从 secrets.yaml 读取，不要在此文件配置
+  api_url: "http://api.tushare.pro"
+
+  # 请求限流 (Tushare 有频率限制)
+  request_interval: 0.3     # 请求间隔(秒)
+  max_retries: 3            # 最大重试次数
+  retry_delay: 5.0          # 重试等待(秒)
+
+# 数据采集范围
+collection:
+  start_date: "20200101"    # 采集起始日期
+  stock_exchanges:          # 采集的交易所
+    - "SSE"                 # 上交所
+    - "SZSE"                # 深交所
+  index_codes:              # 需采集的指数
+    - "000001.SH"           # 上证指数
+    - "399001.SZ"           # 深证成指
+    - "399300.SZ"           # 沪深300
+    - "399905.SZ"           # 中证500
+    - "399006.SZ"           # 创业板指
+
+# 存储配置
+storage:
+  daily_format: "parquet"           # 日线存储格式
+  daily_partition: "year"           # 按年分区
+  stock_info_db: "data/stock_info.db"  # 股票信息 SQLite
+  cache_ttl: 86400                  # 缓存有效期(秒) 24小时
+
+# 数据质量
+quality:
+  max_missing_rate: 0.01    # 最大缺失率 1%
+  check_duplicates: true    # 检查重复记录
+  check_outliers: true      # 检查异常值
+  price_change_limit: 0.22  # 单日涨跌幅上限（含创业板20%+误差）

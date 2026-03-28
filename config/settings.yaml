@@ -1,0 +1,30 @@
+# A股量化交易系统 - 全局配置
+
+system:
+  name: "stock-quant"
+  version: "0.1.0"
+  log_level: "INFO"
+  log_dir: "logs/"
+
+# 回测默认参数
+backtest:
+  initial_capital: 1000000.0    # 初始资金100万
+  benchmark: "399300.SZ"        # 基准: 沪深300
+  start_date: "20220101"        # 默认回测起始
+  end_date: "20251231"          # 默认回测结束
+  risk_free_rate: 0.025         # 无风险利率 2.5%
+
+# 数据路径
+paths:
+  data_raw: "data/raw/"
+  data_processed: "data/processed/"
+  data_cache: "data/cache/"
+  reports: "reports/"
+  logs: "logs/"
+
+# 交易成本
+trading_cost:
+  commission_rate: 0.00025      # 佣金万2.5
+  commission_min: 5.0           # 最低佣金5元
+  stamp_tax_rate: 0.001         # 印花税千1（仅卖出）
+  slippage_rate: 0.001          # 滑点0.1%

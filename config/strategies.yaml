@@ -1,0 +1,32 @@
+# 策略参数配置
+
+strategies:
+  momentum:
+    name: "动量策略"
+    enabled: true
+    params:
+      lookback_period: 20       # 动量观察期(交易日)
+      top_n: 10                 # 选择动量排名前N只
+      max_positions: 20         # 最大持仓数
+      rebalance_period: 5       # 调仓周期(交易日)
+      min_volume: 5000000       # 最小成交额(元)过滤小盘股
+      exclude_new_days: 60      # 排除上市不满60天的新股
+
+  mean_reversion:
+    name: "均值回归策略"
+    enabled: true
+    params:
+      rsi_oversold: 30          # RSI超卖阈值
+      rsi_overbought: 70        # RSI超买阈值
+      bollinger_period: 20      # 布林带周期
+      bollinger_std: 2.0        # 布林带标准差倍数
+      max_positions: 30         # 最大持仓数
+      holding_period: 10        # 最大持仓天数
+
+  multi_factor:
+    name: "多因子策略"
+    enabled: false              # 暂未实现
+    params:
+      factors: ["momentum_20d", "volume_ratio", "rsi_relative"]
+      weights: [0.4, 0.3, 0.3]
+      top_n: 15
