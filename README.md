@@ -44,3 +44,11 @@ src/
 | `make lint` | 代码风格检查 |
 | `make backtest-smoke` | 回测冒烟测试 |
 | `make data-quality` | 数据质量报告 |
+
+## Agent 团队命令（Claude Code 中使用）
+
+| 命令 | 说明 |
+|------|------|
+| `/quant-resume` | 恢复所有 Agent，从中断点继续工作 |
+| `/quant-status` | 查看当前阶段进度和任务状态 |
+| `/quant-stop` | 保存状态并优雅关闭所有 Agent |
